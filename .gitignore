@@ -1,6 +1,24 @@
-.host
-fdate
+# C build (`make`): objects, linker output, host stub
 *.o
+fdate
+.host
 mira
-miralib/*
-miralib/preludx/*
+mira.exe
+
+miralib/menudriver
+miralib/menudriver.exe
+
+# Miranda bytecode (`mira -make`, prelude/stdlib)
+miralib/**/*.x
+miralib/stdenv.x
+miralib/preludx
+
+# Optional Makefile target `mira.1.html`
+mira.1.html
+
+# `make release` staging dir and gzipped tarball
+/usr/
+/*.tgz
+
+# Node / npm
+node_modules/
