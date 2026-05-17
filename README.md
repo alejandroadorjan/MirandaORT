@@ -107,3 +107,29 @@ Creates a `./usr/` tree under the repo and a `.tgz` suitable for unpacking at `/
 - **`byacc`: command not found** — only affects rebuilding from `rules.y`; install Berkeley yacc or rely on shipped `y.tab.c`/`y.tab.h`.
 
 For platform-specific tweaks and `#ifdef`-style patching, keep using the authoritative plain-text **[README](README)** (maintainer instructions).
+
+## Miranda Studio (Node UI)
+
+A small **React + Vite + Monaco Editor** IDE in `studio/` shells out to the compiled **`mira`** binary (no JavaScript interpreter):
+
+1. Build the core system first: `make` in the repository root.
+2. Install and run the web app:
+
+```bash
+cd studio
+npm install
+npm run dev
+```
+
+Open the URL Vite prints (default `http://127.0.0.1:5173`). Use **Run** or **⌘↵ / Ctrl+Enter** to evaluate the script; **`main`** must be defined (same as `mira -exec`). Use **Add library** to insert `%include <studio/…>` lines; add-on modules live under [`miralib/studio/`](miralib/studio/README) (same resolution rules as `%include <ex/…>`).
+
+**Production:**
+
+```bash
+cd studio
+npm install
+npm run build
+NODE_ENV=production npm start
+```
+
+The API listens on **`127.0.0.1:4987`** by default. Override with **`MIRANDA_STUDIO_PORT`**. Long runs are stopped after **`MIRA_TIMEOUT_MS`** (default `30000`).

@@ -1,0 +1,18 @@
+# Miranda Studio extensions
+
+Tiny **add-on scripts** bundled with this repository live here. Include them from any Miranda script using angle brackets — path is relative to the main `miralib/` tree:
+
+```
+%include <studio/math_extra>
+```
+
+Conventions mirror `miralib/ex` (see `%include <ex/matrix>`):
+
+| Module            | Highlights                          |
+|------------------|-------------------------------------|
+| `combinators.m` | `applytwice`, `thrice`, `converse2` |
+| `fib_defs.m`    | textbook `fib` / `fibonacci`        |
+| `lists_extra.m` | sliding `windows`, `pairwise`, `interleave` |
+| `math_extra.m`  | `gcd`, `lcm`, `factorial`           |
+
+Rebuild is not required: `mira` compiles modules on demand when `%include` runs.

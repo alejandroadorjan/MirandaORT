@@ -1,0 +1,27 @@
+{
+  "name": "miranda-studio",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently -k -n srv,vite -c cyan,magenta \"node server/index.mjs\" \"vite\"",
+    "build": "vite build",
+    "start": "NODE_ENV=production node server/index.mjs"
+  },
+  "dependencies": {
+    "@monaco-editor/react": "^4.7.0",
+    "express": "^4.21.2",
+    "monaco-editor": "^0.55.1"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.18",
+    "@types/react-dom": "^18.3.5",
+    "@vitejs/plugin-react": "^4.3.4",
+    "concurrently": "^9.1.2",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "typescript": "~5.7.3",
+    "vite": "^6.0.7",
+    "vite-plugin-monaco-editor": "^1.1.0"
+  }
+}
