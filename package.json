@@ -1,0 +1,71 @@
+{
+  "name": "mirandaort",
+  "version": "0.83.0",
+  "description": "Miranda lazy functional programming interpreter (native C, npm CLI wrapper)",
+  "license": "BSD-3-Clause",
+  "author": "Alejandro Adorjan",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/alejandroadorjan/MirandaORT.git"
+  },
+  "bugs": {
+    "url": "https://github.com/alejandroadorjan/MirandaORT/issues"
+  },
+  "homepage": "https://github.com/alejandroadorjan/MirandaORT#readme",
+  "keywords": [
+    "miranda",
+    "functional-programming",
+    "interpreter",
+    "lazy-evaluation",
+    "repl"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "os": [
+    "darwin",
+    "linux"
+  ],
+  "cpu": [
+    "x64",
+    "arm64"
+  ],
+  "files": [
+    "scripts/",
+    "miralib/",
+    "Makefile",
+    "*.c",
+    "*.h",
+    "rules.y",
+    "y.tab.c",
+    "y.tab.h",
+    "gencdecs",
+    "hostinfo",
+    "quotehostinfo",
+    "revdate",
+    "protect",
+    "unprotect",
+    "ugroot",
+    "linkmenudriver",
+    "menudriver.c",
+    ".xversion",
+    "mira.1",
+    "README",
+    "README.md",
+    "COPYING",
+    "ex"
+  ],
+  "scripts": {
+    "compile": "mkdir -p miralib && awk '/XVERSION/ { print $3; exit }' .xversion > miralib/.version && gcc -w -o fdate fdate.c && ./hostinfo > .host && make",
+    "build": "npm run compile",
+    "clean": "make cleanup",
+    "postinstall": "npm run compile",
+    "prepublishOnly": "npm run compile",
+    "start": "sh scripts/mira.sh",
+    "exec": "sh scripts/mira.sh -exec",
+    "version": "sh scripts/mira.sh -version"
+  },
+  "bin": {
+    "mira": "scripts/mira.sh"
+  }
+}
